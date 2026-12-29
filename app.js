@@ -45,6 +45,7 @@ milkform.addEventListener("submit", function (e) {
 });
 
 renderTable();
+
 let customers = JSON.parse(localStorage.getItem("customers")) || [];
 let sales = JSON.parse(localStorage.getItem("sales")) || [];
 let payments = JSON.parse(localStorage.getItem("payments")) || [];
@@ -177,6 +178,7 @@ deliveryForm.addEventListener("submit", function (e) {
   renderSalesTable();
   deliveryForm.reset();
 });
+
 const paymentForm = document.getElementById("payment-form");
 const balanceTableBody = document.getElementById("balance-table-body");
 const paymentTableBody = document.getElementById("payment-table-body");
@@ -250,6 +252,7 @@ paymentForm.addEventListener("submit", function (e) {
   renderPaymentsTable();
   paymentForm.reset();
 });
+
 const expenseForm = document.getElementById("expense-form");
 const expenseTableBody = document.getElementById("expense-table-body");
 
@@ -293,4 +296,19 @@ expenseForm.addEventListener("submit", function (e) {
   renderExpensesTable();
   expenseForm.reset();
 });
+
 function updateFarmSummary() {
+  const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+  const totalExpenses = expenses.reduce((sum, e) => sum + e.cost, 0);
+  const netProfit = totalRevenue - totalExpenses;
+
+  document.getElementById("stat-revenue").textContent = "KES " + totalRevenue.toFixed(0);
+  document.getElementById("stat-expenses").textContent = "KES " + totalExpenses.toFixed(0);
+  document.getElementById("stat-profit").textContent = "KES " + netProfit.toFixed(0);
+}
+
+renderCustomers();
+renderSalesTable();
+renderPaymentsTable();
+renderExpensesTable();
+updateFarmSummary();
