@@ -1,0 +1,8 @@
+{
+  "name": "BabuDairy",
+  "short_name": "BabuDairy",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f3",
+  "theme_color": "#1b5e20"
+}
